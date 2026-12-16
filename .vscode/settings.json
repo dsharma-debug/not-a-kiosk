@@ -1,0 +1,16 @@
+{
+    "java.debug.settings.onBuildFailureProceed": false,
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home",
+            "default": true
+        }
+    ],
+    "java.project.sourcePaths": ["kiosk", "ai-agent/src"],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": {
+        "include": ["javafx-sdk-21.0.13.1/lib/*.jar", "lib/*.jar"],
+        "exclude": ["javafx-sdk-21.0.13.1/lib/*-sources.jar"]
+    }
+}
