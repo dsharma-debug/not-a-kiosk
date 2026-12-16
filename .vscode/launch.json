@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Not a Kiosk (JavaFX)",
+            "request": "launch",
+            "mainClass": "KioskWithElizabeth",
+            "javaExec": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
+            "cwd": "${workspaceFolder}",
+            "classPaths": ["${workspaceFolder}/build/classes", "${workspaceFolder}/lib/gson-2.13.2.jar"],
+            "vmArgs": "--module-path \"${workspaceFolder}/javafx-sdk-21.0.13.1/lib\" --add-modules javafx.controls",
+            "preLaunchTask": "Build Elizabeth",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Run shopping agent prototype",
+            "request": "launch",
+            "mainClass": "AgentDemo",
+            "javaExec": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
+            "cwd": "${workspaceFolder}",
+            "classPaths": ["${workspaceFolder}/build/classes", "${workspaceFolder}/lib/gson-2.13.2.jar"],
+            "vmArgs": "--module-path \"${workspaceFolder}/javafx-sdk-21.0.13.1/lib\" --add-modules javafx.controls",
+            "preLaunchTask": "Build Elizabeth",
+            "console": "integratedTerminal"
+        }
+    ]
+}

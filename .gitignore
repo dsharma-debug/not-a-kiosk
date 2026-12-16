@@ -1,0 +1,8 @@
+/bin/
+/build/
+/javafx-sdk-*/
+*.class
+.DS_Store
+/lib/
+.env
+.env.*
