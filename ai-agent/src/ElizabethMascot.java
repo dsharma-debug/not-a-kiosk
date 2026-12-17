@@ -40,27 +40,27 @@ public class ElizabethMascot extends Pane {
         setAccessibleRole(AccessibleRole.TEXT);
         setMouseTransparent(true);
 
-        Path sheet = Path.of("ai-agent", "assets", "elizabeth-hand-poses.png");
+        Path sheet = Path.of("ai-agent", "assets", "elizabeth-hand-poses-outward.png");
         poses = Files.isRegularFile(sheet) ? new Image(sheet.toUri().toString()) : null;
         character = poseView(poses);
         character.setId("elizabeth-character");
         handOverlay = poseView(poses);
-        // The full pose remains intact underneath. This copy only puts the
-        // stationary gripping fingers in front of the board at the raised pose.
-        handOverlay.setClip(new Rectangle(180, 80, 24, 45));
+        // Keep the raised hand in front of the sign's handle.
+        handOverlay.setClip(new Rectangle(190, 75, 33, 34));
         setPose(0);
 
-        Rectangle handle = new Rectangle(43, 90, 7, 39);
+        // The board and centered handle share a rotation, keeping them at 90°.
+        Rectangle handle = new Rectangle(44, 58, 7, 52);
         handle.setFill(Color.web("#d8d9d7")); handle.setStroke(Color.web("#202020")); handle.setStrokeWidth(1.2);
-        Rectangle board = new Rectangle(0, 0, 155, 96);
+        Rectangle board = new Rectangle(1.5, 0, 92, 63);
         board.setFill(Color.web("#efedf3")); board.setStroke(Color.web("#161616")); board.setStrokeWidth(1.8);
-        signText.setMinSize(137, 80); signText.setPrefSize(137, 80); signText.setMaxSize(137, 80);
-        signText.setLayoutX(9); signText.setLayoutY(8);
+        signText.setMinSize(74, 47); signText.setPrefSize(74, 47); signText.setMaxSize(74, 47);
+        signText.setLayoutX(10.5); signText.setLayoutY(8);
         signText.setAlignment(Pos.CENTER); signText.setWrapText(true);
         signText.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #263b36;");
         signText.setVisible(false); // The requested pose reference has a blank board.
         sign.getChildren().addAll(handle, board, signText);
-        sign.setLayoutX(136); sign.setLayoutY(24);
+        sign.setLayoutX(153); sign.setLayoutY(24);
         sign.getTransforms().add(new Rotate(BOARD_ANGLE, 77.5, 48));
         sign.setId("elizabeth-sign");
         getChildren().addAll(character, sign, handOverlay);
