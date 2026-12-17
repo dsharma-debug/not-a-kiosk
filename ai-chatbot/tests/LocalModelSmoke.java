@@ -3,7 +3,7 @@ import java.util.List;
 /** Optional integration check requiring a running Ollama with qwen3:4b. */
 public class LocalModelSmoke {
     public static void main(String[] args) throws Exception {
-        AgentCart cart = new AgentCart();
+        ChatbotCart cart = new ChatbotCart();
         ElizabethAssistant assistant = new ElizabethAssistant(SampleCatalog.createDepartments(), cart);
         ShoppingAI.Result reply = new LocalShoppingAI().ask(
                 ShoppingAI.catalogSnapshot(assistant.catalog(), cart), ShoppingAI.cartSnapshot(cart),

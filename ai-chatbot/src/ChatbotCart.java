@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 /** Separate demo cart for the assistant prototype; it does not alter the kiosk cart. */
-public class AgentCart {
+public class ChatbotCart {
     private final ArrayList<CartItem> items = new ArrayList<>();
 
     public void addItem(Product product, int quantity) throws InvalidQuantityException {

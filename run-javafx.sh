@@ -15,7 +15,7 @@ if [[ ! -f "$KIOSK_GSON" ]]; then
 fi
 mkdir -p build/classes
 "$KIOSK_JAVA_HOME/bin/javac" --module-path "$KIOSK_FX_LIB" \
-    --add-modules javafx.controls -cp "$KIOSK_GSON" -d build/classes kiosk/*.java ai-agent/src/*.java
+    --add-modules javafx.controls -cp "$KIOSK_GSON" -d build/classes kiosk/*.java ai-chatbot/src/*.java
 
 if [[ "${1:-}" == "--build-only" ]]; then
     exit 0

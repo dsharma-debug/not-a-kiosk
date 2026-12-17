@@ -9,7 +9,7 @@ public class ElizabethAssistantTest {
     }
     public static void main(String[] args) throws Exception {
         ArrayList<Department> catalog = SampleCatalog.createDepartments();
-        AgentCart cart = new AgentCart();
+        ChatbotCart cart = new ChatbotCart();
         ElizabethAssistant muse = new ElizabethAssistant(catalog, cart);
         Product cola = catalog.get(1).getProducts().get(0);
         Product apples = catalog.get(0).getProducts().get(4);
@@ -18,7 +18,7 @@ public class ElizabethAssistantTest {
         check(!drinks.products().isEmpty(), "Find affordable drinks");
         for (Product product : drinks.products()) {
             check(product.getDescription().contains("drink"), "No unrelated products");
-            check(AgentCart.totalForSubtotal(product.getPrice()) <= 5, "Budget includes tax");
+            check(ChatbotCart.totalForSubtotal(product.getPrice()) <= 5, "Budget includes tax");
         }
         muse.respond("add 1 Cola");
         check(cart.getQuantity(cola) == 1 && ElizabethAssistant.money(cart.getTotal()).equals("$2.71"), "Add and display demo tax");

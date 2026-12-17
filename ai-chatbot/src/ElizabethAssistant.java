@@ -15,13 +15,13 @@ public class ElizabethAssistant {
     private static final Pattern REMOVE = Pattern.compile("^remove\\s+(.+?)(?:\\s+from (?:my |the )?cart)?$");
     private static final Set<String> FILLER = Set.of("i", "me", "my", "a", "an", "the", "some", "please", "find", "show", "want", "need", "looking", "for", "can", "you", "get", "recommend", "suggest", "something", "items", "products", "and", "with", "dollars");
     private final List<Department> departments;
-    private final AgentCart cart;
+    private final ChatbotCart cart;
     private final ArrayList<Message> history = new ArrayList<>();
     private List<Product> suggestions = List.of();
     private List<String> lastTerms = List.of();
     private Double budget;
 
-    public ElizabethAssistant(List<Department> departments, AgentCart cart) {
+    public ElizabethAssistant(List<Department> departments, ChatbotCart cart) {
         this.departments = departments;
         this.cart = cart;
         reset();
@@ -111,7 +111,7 @@ public class ElizabethAssistant {
                 for (String term : terms) {
                     if (!matchesTerm(searchable, term)) { relevant = false; break; }
                 }
-                if (relevant && (budget == null || AgentCart.totalForSubtotal(cart.getSubtotal() + p.getPrice()) <= budget)) matches.add(p);
+                if (relevant && (budget == null || ChatbotCart.totalForSubtotal(cart.getSubtotal() + p.getPrice()) <= budget)) matches.add(p);
             }
             matches.sort(Comparator.comparingDouble(Product::getPrice));
             List<Product> shown = List.copyOf(matches.subList(0, Math.min(6, matches.size())));
@@ -132,7 +132,7 @@ public class ElizabethAssistant {
         if (!Double.isFinite(product.getPrice()) || product.getPrice() < 0) {
             throw new InvalidQuantityException("This product’s price needs a staff check.");
         }
-        double nextTotal = AgentCart.totalForSubtotal(cart.getSubtotal() + product.getPrice() * quantity);
+        double nextTotal = ChatbotCart.totalForSubtotal(cart.getSubtotal() + product.getPrice() * quantity);
         if (budget != null && nextTotal > budget) {
             throw new InvalidQuantityException("That would bring your total to " + money(nextTotal) + ", above your " + money(budget) + " budget. Change or clear the budget to continue.");
         }

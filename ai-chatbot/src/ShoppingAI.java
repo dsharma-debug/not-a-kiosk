@@ -101,7 +101,7 @@ public class ShoppingAI {
         throw new IllegalStateException("The AI returned no answer. Please try again.");
     }
 
-    public static String catalogSnapshot(List<Product> products, AgentCart cart) {
+    public static String catalogSnapshot(List<Product> products, ChatbotCart cart) {
         JsonArray out = new JsonArray();
         for (Product p : products) {
             JsonObject row = new JsonObject();
@@ -113,7 +113,7 @@ public class ShoppingAI {
         }
         return out.toString();
     }
-    public static String cartSnapshot(AgentCart cart) {
+    public static String cartSnapshot(ChatbotCart cart) {
         JsonObject out = new JsonObject(); JsonArray items = new JsonArray();
         for (CartItem item : cart.getItems()) {
             JsonObject row = new JsonObject(); row.addProperty("code", item.getProduct().getProductCode());

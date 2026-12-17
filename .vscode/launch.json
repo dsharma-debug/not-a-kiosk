@@ -18,9 +18,9 @@
         },
         {
             "type": "java",
-            "name": "Run shopping agent prototype",
+            "name": "Run shopping chatbot prototype",
             "request": "launch",
-            "mainClass": "AgentDemo",
+            "mainClass": "ChatbotDemo",
             "javaExec": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
             "cwd": "${workspaceFolder}",
             "classPaths": [

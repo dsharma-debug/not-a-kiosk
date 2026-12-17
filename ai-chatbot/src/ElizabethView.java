@@ -18,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
 /** Elizabeth's standalone conversation and demo cart. */
 public class ElizabethView extends BorderPane {
     private final ElizabethAssistant assistant;
-    private final AgentCart cart;
+    private final ChatbotCart cart;
     private final Runnable checkout;
     private final ShoppingAI ai;
     private final ElizabethMascot mascot = new ElizabethMascot();
@@ -31,11 +31,11 @@ public class ElizabethView extends BorderPane {
     private static final String MUTED = "#526671";
     private static final String ACCENT = "#126957";
 
-    public ElizabethView(ElizabethAssistant assistant, AgentCart cart, Runnable checkout, Runnable back) {
+    public ElizabethView(ElizabethAssistant assistant, ChatbotCart cart, Runnable checkout, Runnable back) {
         this(assistant, cart, checkout, back, new LocalShoppingAI());
     }
 
-    ElizabethView(ElizabethAssistant assistant, AgentCart cart, Runnable checkout, Runnable back, ShoppingAI ai) {
+    ElizabethView(ElizabethAssistant assistant, ChatbotCart cart, Runnable checkout, Runnable back, ShoppingAI ai) {
         this.assistant = assistant;
         this.cart = cart;
         this.checkout = checkout;

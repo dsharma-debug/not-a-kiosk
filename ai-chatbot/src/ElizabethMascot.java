@@ -1,4 +1,5 @@
 import javafx.animation.Interpolator;
+import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
@@ -12,6 +13,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Ellipse;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.QuadCurve;
 import javafx.scene.transform.Rotate;
 import javafx.stage.Window;
 import javafx.util.Duration;
@@ -28,6 +32,8 @@ public class ElizabethMascot extends Pane {
     private final ImageView handOverlay;
     private final Image poses;
     private final Timeline swap;
+    private final Group eyelids = new Group(closedEye(78.3, 92.5), closedEye(128.8, 92.5));
+    private final Timeline blink;
     private State state;
     private String desiredText;
     private Window observedWindow;
@@ -40,7 +46,7 @@ public class ElizabethMascot extends Pane {
         setAccessibleRole(AccessibleRole.TEXT);
         setMouseTransparent(true);
 
-        Path sheet = Path.of("ai-agent", "assets", "elizabeth-hand-poses-outward.png");
+        Path sheet = Path.of("ai-chatbot", "assets", "elizabeth-hand-poses-outward.png");
         poses = Files.isRegularFile(sheet) ? new Image(sheet.toUri().toString()) : null;
         character = poseView(poses);
         character.setId("elizabeth-character");
@@ -63,7 +69,16 @@ public class ElizabethMascot extends Pane {
         sign.setLayoutX(153); sign.setLayoutY(24);
         sign.getTransforms().add(new Rotate(BOARD_ANGLE, 77.5, 48));
         sign.setId("elizabeth-sign");
-        getChildren().addAll(character, sign, handOverlay);
+        eyelids.setId("elizabeth-eyelids");
+        eyelids.setOpacity(0);
+        getChildren().addAll(character, eyelids, sign, handOverlay);
+
+        blink = new Timeline(
+                new KeyFrame(Duration.ZERO, new KeyValue(eyelids.opacityProperty(), 0, Interpolator.DISCRETE)),
+                new KeyFrame(Duration.seconds(2), new KeyValue(eyelids.opacityProperty(), 1, Interpolator.DISCRETE)),
+                new KeyFrame(Duration.seconds(2.16), new KeyValue(eyelids.opacityProperty(), 0, Interpolator.DISCRETE)),
+                new KeyFrame(Duration.seconds(4), new KeyValue(eyelids.opacityProperty(), 0, Interpolator.DISCRETE)));
+        blink.setCycleCount(Animation.INDEFINITE);
 
         // The references show a back view. These are complete front-facing
         // poses: hand raised, hand moving down, hand behind the lower back.
@@ -106,6 +121,23 @@ public class ElizabethMascot extends Pane {
         view.setLayoutX(-20); view.setLayoutY(30);
         return view;
     }
+    private static Group closedEye(double x, double y) {
+        // Cover the open eye and its raised lashes, then redraw the lashes
+        // along the closed lid so they move down together during a blink.
+        Ellipse cover = new Ellipse(x, y - 4, 18, 22);
+        cover.setFill(Color.web("#f1f0f3"));
+        QuadCurve lid = new QuadCurve(x - 10, y, x, y + 6, x + 10, y);
+        lid.setFill(Color.TRANSPARENT); lid.setStroke(Color.web("#181818")); lid.setStrokeWidth(1.7);
+        Line leftLash = lash(x - 6, y + 1.8, x - 9, y - 2.5);
+        Line middleLash = lash(x, y + 3, x, y - 2);
+        Line rightLash = lash(x + 6, y + 1.8, x + 9, y - 2.5);
+        return new Group(cover, lid, leftLash, middleLash, rightLash);
+    }
+    private static Line lash(double x1, double y1, double x2, double y2) {
+        Line line = new Line(x1, y1, x2, y2);
+        line.setStroke(Color.web("#181818")); line.setStrokeWidth(1.3);
+        return line;
+    }
     private void setPose(int frame) {
         if (poses != null) {
             double width = poses.getWidth() / 3;
@@ -125,7 +157,7 @@ public class ElizabethMascot extends Pane {
             case ERROR -> "Let's try\nthat again";
         };
         if (!isShowing()) { resetSign(); showText(desiredText); }
-        else if (swap.getStatus() != javafx.animation.Animation.Status.RUNNING && !desiredText.equals(signText.getText())) startSwap();
+        else if (swap.getStatus() != Animation.Status.RUNNING && !desiredText.equals(signText.getText())) startSwap();
     }
     private void showText(String text) {
         signText.setText(text);
@@ -145,7 +177,11 @@ public class ElizabethMascot extends Pane {
         updateMotion();
     }
     private void updateMotion() {
-        if (!isShowing()) {
+        if (isShowing()) {
+            blink.playFromStart();
+        } else {
+            blink.stop();
+            eyelids.setOpacity(0);
             resetSign();
             if (desiredText != null) showText(desiredText);
         }

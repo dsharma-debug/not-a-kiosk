@@ -10,4 +10,4 @@ if [[ ! -f "$KIOSK_GSON" ]]; then
 fi
 if [[ "${1:-}" == "--build-only" ]]; then exit 0; fi
 exec "$KIOSK_JAVA_HOME/bin/java" --module-path "$PWD/javafx-sdk-21.0.13.1/lib" \
-    --add-modules javafx.controls -cp "build/classes:$KIOSK_GSON" AgentDemo "$@"
+    --add-modules javafx.controls -cp "build/classes:$KIOSK_GSON" ChatbotDemo "$@"

@@ -4,9 +4,9 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 /** Standalone AI prototype. The existing kiosk remains unchanged. */
-public class AgentDemo extends Application {
+public class ChatbotDemo extends Application {
     @Override public void start(Stage stage) {
-        AgentCart cart = new AgentCart();
+        ChatbotCart cart = new ChatbotCart();
         ElizabethAssistant assistant = new ElizabethAssistant(SampleCatalog.createDepartments(), cart);
         Runnable review = () -> {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);

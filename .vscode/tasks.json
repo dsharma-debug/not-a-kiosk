@@ -12,7 +12,7 @@
         {
             "label": "Build Elizabeth",
             "type": "process",
-            "command": "${workspaceFolder}/run-agent.sh",
+            "command": "${workspaceFolder}/run-chatbot.sh",
             "args": ["--build-only"],
             "problemMatcher": "$javac"
         }

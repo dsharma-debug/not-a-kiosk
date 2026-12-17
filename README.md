@@ -24,10 +24,10 @@ runtime path in `.vscode/settings.json` and `.vscode/launch.json` on another Mac
 If VS Code still shows old Java errors after setup, run
 **Java: Clean Java Language Server Workspace** from the Command Palette.
 
-## AI shopping assistant
+## AI shopping chatbot
 
-The kiosk Java source is in `kiosk/`. Elizabeth's prototype, generated mascot,
-reference images and tests are in `ai-agent/`. The kiosk starts the agent's
+The kiosk Java source is in `kiosk/`. Elizabeth's AI chatbot, generated mascot,
+reference images and tests are in `ai-chatbot/`. The kiosk starts the chatbot's
 integration when it opens; the build compiles both sets of Java sources together.
 
 The assistant uses Ollama with a local model. Install [Ollama](https://ollama.com/download),
@@ -35,7 +35,7 @@ start it, and download the model once (about 2.5 GB):
 
 ```sh
 ollama pull qwen3:4b
-./run-agent.sh
+./run-chatbot.sh
 ```
 
 If using Ollama's command-line installation, start `ollama serve` in a separate
@@ -51,7 +51,7 @@ kiosk window with its own sample catalog and demo cart. It is not connected
 to the existing kiosk checkout. The teammate responsible for kiosk functionality
 can decide how to connect it later. Start the kiosk with `./run-javafx.sh`, run
 `NotAKioskApp` directly in VS Code, or select the **Run kiosk with Elizabeth**
-VS Code debug configuration. You can also select **Run shopping agent prototype**
+VS Code debug configuration. You can also select **Run shopping chatbot prototype**
 in VS Code to open the assistant on its own. Shopper messages and the sample catalog
 and cart are sent to Ollama on this computer. Do not enter payment details in chat.
 
@@ -82,7 +82,7 @@ secret embedded in a desktop app.
 Run the catalog, cart, and assistant regression checks on this Mac:
 
 ```sh
-./run-agent.sh --build-only
-"$(/usr/libexec/java_home -v 21)/bin/javac" -cp build/classes:lib/gson-2.13.2.jar -d build/test-classes ai-agent/tests/ElizabethAssistantTest.java
+./run-chatbot.sh --build-only
+"$(/usr/libexec/java_home -v 21)/bin/javac" -cp build/classes:lib/gson-2.13.2.jar -d build/test-classes ai-chatbot/tests/ElizabethAssistantTest.java
 "$(/usr/libexec/java_home -v 21)/bin/java" -ea -cp build/classes:build/test-classes:lib/gson-2.13.2.jar ElizabethAssistantTest
 ```

@@ -52,13 +52,15 @@ public class ElizabethAnimationTest {
         check(ready.await(10, TimeUnit.SECONDS), "JavaFX not ready");
         FakeAI ai = new FakeAI();
         Stage stage = fx(() -> {
-            AgentCart cart = new AgentCart();
+            ChatbotCart cart = new ChatbotCart();
             ElizabethView view = new ElizabethView(new ElizabethAssistant(SampleCatalog.createDepartments(), cart), cart, () -> {}, () -> {}, ai);
             Stage s = new Stage(); s.setScene(new Scene(view, 1220, 760)); s.show(); return s;
         });
         try {
             ElizabethMascot mascot = fx(() -> (ElizabethMascot) stage.getScene().lookup("#elizabeth-mascot"));
             check(mascot != null && fx(() -> mascot.getState() == ElizabethMascot.State.IDLE && mascot.getSignText().equals("Hi there!")), "Idle sign missing");
+            until(() -> stage.getScene().lookup("#elizabeth-eyelids").getOpacity() == 1, "Elizabeth did not blink");
+            until(() -> stage.getScene().lookup("#elizabeth-eyelids").getOpacity() == 0, "Elizabeth's eyes did not reopen");
             AtomicBoolean changedInView = new AtomicBoolean();
             fx(() -> {
                 Node sign = stage.getScene().lookup("#elizabeth-sign");
@@ -98,7 +100,7 @@ public class ElizabethAnimationTest {
                 input.setText("One more"); input.fireEvent(new javafx.event.ActionEvent()); return null;
             });
             check(ai.thirdStarted.await(10, TimeUnit.SECONDS), "Third request did not start");
-            fx(() -> { stage.hide(); return null; });
+            fx(() -> { stage.hide(); check(stage.getScene().lookup("#elizabeth-eyelids").getOpacity() == 0, "Blink did not stop when hidden"); return null; });
             ai.finishThird.countDown();
             until(() -> mascot.getState() == ElizabethMascot.State.ANSWER, "Hidden window lost response");
             fx(() -> { stage.show(); check(mascot.getSignText().equals("Here you go!"), "Reopened sign lost state"); return null; });

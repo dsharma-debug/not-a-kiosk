@@ -39,7 +39,7 @@ public class KioskWithElizabeth extends Application {
                 + "-fx-background-radius: 26; -fx-padding: 7 18 7 8; -fx-font-size: 14px;"
                 + "-fx-font-weight: bold; -fx-cursor: hand;"
                 + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.32), 12, 0.15, 0, 3);");
-        Path imagePath = Path.of("ai-agent", "assets", "elizabeth.png");
+        Path imagePath = Path.of("ai-chatbot", "assets", "elizabeth.png");
         if (Files.isRegularFile(imagePath)) {
             ImageView portrait = new ImageView(new Image(imagePath.toUri().toString()));
             portrait.setFitHeight(44);
@@ -57,7 +57,7 @@ public class KioskWithElizabeth extends Application {
 
     private void openAssistant(Stage owner, StackPane root) {
         if (assistantView == null) {
-            AgentCart cart = new AgentCart();
+            ChatbotCart cart = new ChatbotCart();
             ElizabethAssistant assistant = new ElizabethAssistant(SampleCatalog.createDepartments(), cart);
             Runnable review = () -> {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
