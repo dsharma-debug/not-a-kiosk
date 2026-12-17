@@ -31,6 +31,7 @@ public class NotAKioskApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        KioskWithElizabeth.attach(stage);
         mainStage = stage;
         mainStage.setTitle("Not a Kiosk");
         loadSampleData();

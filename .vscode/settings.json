@@ -1,5 +1,6 @@
 {
     "java.debug.settings.onBuildFailureProceed": false,
+    "java.debug.settings.vmArgs": "--module-path \"javafx-sdk-21.0.13.1/lib\" --add-modules javafx.controls",
     "java.configuration.runtimes": [
         {
             "name": "JavaSE-21",

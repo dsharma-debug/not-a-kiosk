@@ -4,6 +4,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Alert;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
@@ -11,15 +12,19 @@ import javafx.stage.Stage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Adds Elizabeth to kiosk screens without changing the original kiosk source. */
+/** Adds Elizabeth's in-window assistant to each kiosk screen. */
 public class KioskWithElizabeth extends Application {
-    private Stage assistantStage;
+    private ElizabethView assistantView;
 
     @Override public void start(Stage stage) {
-        stage.sceneProperty().addListener((observable, oldScene, newScene) -> {
-            if (newScene != null) addLauncher(stage, newScene);
-        });
         new NotAKioskApp().start(stage);
+    }
+
+    public static void attach(Stage stage) {
+        KioskWithElizabeth integration = new KioskWithElizabeth();
+        stage.sceneProperty().addListener((observable, oldScene, newScene) -> {
+            if (newScene != null) integration.addLauncher(stage, newScene);
+        });
     }
 
     private void addLauncher(Stage owner, Scene scene) {
@@ -43,24 +48,33 @@ public class KioskWithElizabeth extends Application {
             portrait.setSmooth(true);
             launch.setGraphic(portrait);
         }
-        launch.setOnAction(event -> openAssistant(owner));
-
         StackPane root = new StackPane(original, launch);
+        launch.setOnAction(event -> openAssistant(owner, root));
         StackPane.setAlignment(launch, Pos.BOTTOM_RIGHT);
         StackPane.setMargin(launch, new Insets(0, 22, 22, 0));
         scene.setRoot(root);
     }
 
-    private void openAssistant(Stage owner) {
-        if (assistantStage == null) {
-            assistantStage = new Stage();
-            assistantStage.initOwner(owner);
-            new AgentDemo().start(assistantStage);
-        } else {
-            assistantStage.show();
+    private void openAssistant(Stage owner, StackPane root) {
+        if (assistantView == null) {
+            AgentCart cart = new AgentCart();
+            ElizabethAssistant assistant = new ElizabethAssistant(SampleCatalog.createDepartments(), cart);
+            Runnable review = () -> {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.initOwner(owner);
+                alert.setTitle("Demo cart review");
+                alert.setHeaderText("Assistant prototype — no order is placed");
+                alert.setContentText(cart.getReceipt());
+                alert.showAndWait();
+            };
+            assistantView = new ElizabethView(assistant, cart, review, () -> {
+                if (assistantView.getParent() instanceof StackPane parent) parent.getChildren().remove(assistantView);
+            });
+            assistantView.setId("elizabeth-assistant");
         }
-        assistantStage.toFront();
-        assistantStage.requestFocus();
+        if (assistantView.getParent() instanceof StackPane parent && parent != root) parent.getChildren().remove(assistantView);
+        if (!root.getChildren().contains(assistantView)) root.getChildren().add(assistantView);
+        assistantView.toFront();
     }
 
     public static void main(String[] args) { launch(args); }

@@ -15,7 +15,7 @@ From a terminal in this folder:
 ./run-javafx.sh
 ```
 
-In VS Code, open this folder, select **Run Not a Kiosk (JavaFX)** in
+In VS Code, open this folder, select **Run kiosk with Elizabeth** in
 **Run and Debug**, and press **F5**. The launch task compiles the source before
 starting the app. The VS Code configuration uses the Temurin JDK 21 installed
 at `/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home`; adjust the
@@ -26,10 +26,9 @@ If VS Code still shows old Java errors after setup, run
 
 ## AI shopping assistant
 
-The original kiosk Java source is in `kiosk/`. Elizabeth's separate prototype,
-generated mascot, reference images and tests are in `ai-agent/`. The kiosk source files retain their original
-contents. The agent build compiles the kiosk first so the prototype can read the
-sample catalog. The original kiosk build does not depend on the agent.
+The kiosk Java source is in `kiosk/`. Elizabeth's prototype, generated mascot,
+reference images and tests are in `ai-agent/`. The kiosk starts the agent's
+integration when it opens; the build compiles both sets of Java sources together.
 
 The assistant uses Ollama with a local model. Install [Ollama](https://ollama.com/download),
 start it, and download the model once (about 2.5 GB):
@@ -47,12 +46,12 @@ before launch to use another installed model that supports JSON schema output.
 If the model was downloaded to a custom `OLLAMA_MODELS` location, use that same
 location whenever you start the Ollama server.
 
-The **Ask Elizabeth** button at the bottom right opens the assistant as a separate
-prototype window with its own sample catalog and demo cart. It is not connected
+The **Ask Elizabeth** button at the bottom right opens the assistant inside the
+kiosk window with its own sample catalog and demo cart. It is not connected
 to the existing kiosk checkout. The teammate responsible for kiosk functionality
-can decide how to connect it later. Start the kiosk with `./run-javafx.sh` or the
-**Run Not a Kiosk (JavaFX)** VS Code debug configuration; running `NotAKioskApp`
-directly bypasses the launcher. You can also select **Run shopping agent prototype**
+can decide how to connect it later. Start the kiosk with `./run-javafx.sh`, run
+`NotAKioskApp` directly in VS Code, or select the **Run kiosk with Elizabeth**
+VS Code debug configuration. You can also select **Run shopping agent prototype**
 in VS Code to open the assistant on its own. Shopper messages and the sample catalog
 and cart are sent to Ollama on this computer. Do not enter payment details in chat.
 

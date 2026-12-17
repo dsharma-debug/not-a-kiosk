@@ -3,12 +3,15 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Run Not a Kiosk (JavaFX)",
+            "name": "Run kiosk with Elizabeth",
             "request": "launch",
-            "mainClass": "KioskWithElizabeth",
+            "mainClass": "NotAKioskApp",
             "javaExec": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
             "cwd": "${workspaceFolder}",
-            "classPaths": ["${workspaceFolder}/build/classes", "${workspaceFolder}/lib/gson-2.13.2.jar"],
+            "classPaths": [
+                "${workspaceFolder}/build/classes",
+                "${workspaceFolder}/lib/gson-2.13.2.jar"
+            ],
             "vmArgs": "--module-path \"${workspaceFolder}/javafx-sdk-21.0.13.1/lib\" --add-modules javafx.controls",
             "preLaunchTask": "Build Elizabeth",
             "console": "integratedTerminal"
@@ -20,7 +23,10 @@
             "mainClass": "AgentDemo",
             "javaExec": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
             "cwd": "${workspaceFolder}",
-            "classPaths": ["${workspaceFolder}/build/classes", "${workspaceFolder}/lib/gson-2.13.2.jar"],
+            "classPaths": [
+                "${workspaceFolder}/build/classes",
+                "${workspaceFolder}/lib/gson-2.13.2.jar"
+            ],
             "vmArgs": "--module-path \"${workspaceFolder}/javafx-sdk-21.0.13.1/lib\" --add-modules javafx.controls",
             "preLaunchTask": "Build Elizabeth",
             "console": "integratedTerminal"

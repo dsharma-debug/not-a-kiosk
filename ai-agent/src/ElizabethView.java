@@ -7,8 +7,6 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -16,15 +14,15 @@ import javafx.scene.layout.VBox;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 /** Elizabeth's standalone conversation and demo cart. */
 public class ElizabethView extends BorderPane {
     private final ElizabethAssistant assistant;
     private final AgentCart cart;
     private final Runnable checkout;
-    private final ShoppingAI ai = new LocalShoppingAI();
+    private final ShoppingAI ai;
+    private final ElizabethMascot mascot = new ElizabethMascot();
+    private final VBox chat = new VBox(12);
     private final VBox messages = new VBox(12);
     private final VBox basket = new VBox(12);
     private final ScrollPane conversation = scroll(messages);
@@ -34,29 +32,25 @@ public class ElizabethView extends BorderPane {
     private static final String ACCENT = "#126957";
 
     public ElizabethView(ElizabethAssistant assistant, AgentCart cart, Runnable checkout, Runnable back) {
+        this(assistant, cart, checkout, back, new LocalShoppingAI());
+    }
+
+    ElizabethView(ElizabethAssistant assistant, AgentCart cart, Runnable checkout, Runnable back, ShoppingAI ai) {
         this.assistant = assistant;
         this.cart = cart;
         this.checkout = checkout;
+        this.ai = ai;
         setStyle("-fx-background-color: #f3f5f2; -fx-font-family: 'Arial'; -fx-font-size: 14px;");
         setPadding(new Insets(24));
 
-        Path portraitPath = Path.of("ai-agent", "assets", "elizabeth.png");
-        ImageView avatar = new ImageView();
-        if (Files.isRegularFile(portraitPath)) avatar.setImage(new Image(portraitPath.toUri().toString()));
-        avatar.setFitHeight(112);
-        avatar.setFitWidth(100);
-        avatar.setPreserveRatio(true);
-        avatar.setSmooth(true);
-        avatar.setAccessibleText("Elizabeth, the shopping assistant mascot");
         VBox identity = new VBox(3, label("Elizabeth", 25, INK), label("Your personal shopping companion", 14, MUTED));
         Button leave = button("Close assistant", false);
         leave.setOnAction(e -> back.run());
-        HBox header = new HBox(14, avatar, identity, spacer(), leave);
+        HBox header = new HBox(14, mascot, identity, spacer(), leave);
         header.setAlignment(Pos.CENTER_LEFT);
         header.setPadding(new Insets(0, 0, 20, 0));
         setTop(header);
 
-        VBox chat = new VBox(12);
         chat.setMinWidth(380);
         chat.setPadding(new Insets(0, 18, 0, 0));
         Label intro = label("A little help, from discovery to checkout.", 18, INK);
@@ -106,7 +100,9 @@ public class ElizabethView extends BorderPane {
         String catalog = ShoppingAI.catalogSnapshot(assistant.catalog(), cart);
         String basketSnapshot = ShoppingAI.cartSnapshot(cart);
         List<ElizabethAssistant.Message> history = assistant.history();
-        setDisable(true);
+        chat.setDisable(true);
+        basket.setDisable(true);
+        mascot.setState(ElizabethMascot.State.THINKING);
         assistant.note("Thinking…");
         refresh();
         CompletableFuture.supplyAsync(() -> {
@@ -115,10 +111,12 @@ public class ElizabethView extends BorderPane {
         }).whenComplete((reply, failure) -> Platform.runLater(() -> {
             assistant.removeThinking();
             if (failure != null) {
+                mascot.setState(ElizabethMascot.State.ERROR);
                 Throwable cause = failure.getCause();
                 if (cause instanceof IllegalStateException) assistant.note(cause.getMessage());
                 else assistant.note("Couldn't reach the local assistant. Check that Ollama is running, then try again.");
             } else {
+                mascot.setState(ElizabethMascot.State.ANSWER);
                 ArrayList<Product> options = new ArrayList<>();
                 for (String code : reply.productCodes()) {
                     for (Product p : assistant.catalog()) {
@@ -129,7 +127,8 @@ public class ElizabethView extends BorderPane {
                 assistant.showSuggestions(options);
                 assistant.note(reply.message());
             }
-            setDisable(false);
+            chat.setDisable(false);
+            basket.setDisable(false);
             refresh();
             input.requestFocus();
         }));
